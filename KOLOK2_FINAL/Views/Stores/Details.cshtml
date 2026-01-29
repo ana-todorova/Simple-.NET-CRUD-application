@@ -1,0 +1,47 @@
+﻿@model KOLOK2_FINAL.Models.Store
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Store</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Address)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Address)
+        </dd>
+
+    </dl>
+</div>
+<div>
+    <ul>
+        @foreach(var a in Model.albums) { 
+            <li>
+                <a href="/Albums/Details/@a.Id">@a.Title</a>
+            </li>
+        }
+    </ul>
+</div>
+<p>
+    @if (User.IsInRole("Editor"))
+    {
+        @Html.ActionLink("Edit", "Edit", new { id = Model.Id })
+    } 
+    @Html.ActionLink("Back to List", "Index")   
+    @Html.ActionLink("Add Album To Store", "AddAlbumToStore", new { id = Model.Id })
+</p>

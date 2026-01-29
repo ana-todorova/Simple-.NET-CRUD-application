@@ -1,0 +1,20 @@
+﻿@model KOLOK2_FINAL.Models.AddToRoleModel
+@{
+    ViewBag.Title = "AddUserToRole";
+}
+
+<h3>Add User To Role</h3>
+
+@using(Html.BeginForm("AddUserToRole", "Account")) { 
+    <div class="form-group">
+        @Html.LabelFor(m => m.email)
+        @Html.TextBoxFor(m => m.email, new {@class = "form-control"})
+    </div>
+    <br />
+    <div class="form-group">
+        @Html.DropDownListFor(m => m.selectedRole, new SelectList(Model.roles), "--Select Role--", new {@class = "form-control"})
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Submit</button>
+} 
+

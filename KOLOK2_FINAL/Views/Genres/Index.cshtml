@@ -1,0 +1,70 @@
+﻿@model IEnumerable<KOLOK2_FINAL.Models.Genre>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table" id="genreTable">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.GenreId })
+                    @if (User.IsInRole("Editor"))
+                    {
+                        @Html.ActionLink("Edit", "Edit", new { id = item.GenreId })
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <button data-genre-id="@item.GenreId" class="btn btn-link js-delete">Delete</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts{
+    <script>
+        $(document).ready(function(){
+            var table = $("#genreTable").DataTable()
+            $(".js-delete").on("click", function () {
+                var button = $(this)
+                bootbox.confirm("Do you want to delte this item?", function (res) {
+                    if (res) {
+                        $.ajax({
+                            url: "/api/Genres1/" + button.attr("data-genre-id"),
+                            method: "DELETE",
+                            success: function () {
+                                table.row(button.parents("tr")).remove().draw()
+                            }
+                        })
+                    }
+                })
+            })
+        })
+    </script>    
+}

@@ -1,0 +1,17 @@
+﻿@model KOLOK2_FINAL.Models.AddToStoreModel
+@{
+    ViewBag.Title = "AddAlbumToStore";
+}
+
+<h3>Add Album To Store: @Model.storeName</h3>
+
+@using(Html.BeginForm("AddAlbumToStore", "Stores")) { 
+    <div class="form-group">
+        @Html.DropDownListFor(m => m.albumId, new SelectList(Model.albums, "Id", "Title"), "--Select Album--", new {@class = "form-control"})
+        @Html.HiddenFor(m => m.storeId)
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Submit</button>
+}
+
+
